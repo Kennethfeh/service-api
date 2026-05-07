@@ -1,0 +1,72 @@
+[project]
+name = "service-api"
+version = "0.1.0"
+description = "Task management API. service for the platform."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.116,<1.0",
+    "starlette>=0.49.1,<1.0",
+    "uvicorn[standard]==0.32.1",
+    "sqlalchemy==2.0.36",
+    "alembic==1.14.0",
+    "psycopg[binary]==3.2.4",
+    "pydantic==2.10.3",
+    "pydantic-settings==2.6.1",
+    "structlog==24.4.0",
+    "python-json-logger==2.0.7",
+    "prometheus-client==0.21.1",
+
+]
+
+[dependency-groups]
+dev = [
+    "pytest==8.3.4",
+    "pytest-asyncio==0.24.0",
+    "pytest-cov==6.0.0",
+    "httpx==0.28.1",
+    "ruff==0.8.3",
+    "mypy==1.13.0",
+    "types-requests",
+
+]
+
+[tool.ruff]
+line-length = 88 
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "W",
+    "F",
+    "I",
+    "B",
+    "C4",
+    "UP",
+    "S",
+    "N",
+]
+
+ignore = ["S101"] 
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"] 
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+warn_redundant_casts = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+addopts = "-v --cov=app --cov-report=term-missing --cov-fail-under=70"
+testpaths = ["tests"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
